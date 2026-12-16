@@ -21,22 +21,5 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Configure Maven Central Mirror
-        run: |
-          mkdir -p ~/.m2
-          MIRROR_URL="https://maven-central.storage-download.""googleapis.com"
-          cat << XML > ~/.m2/settings.xml
-          <settings>
-            <mirrors>
-              <mirror>
-                <id>google-maven-central</id>
-                <name>GCS Maven Central mirror</name>
-                <url>${MIRROR_URL}</url>
-                <mirrorOf>central</mirrorOf>
-              </mirror>
-            </mirrors>
-          </settings>
-          XML
-
       - name: Build and test with Maven
         run: mvn -B clean test package --file pom.xml
