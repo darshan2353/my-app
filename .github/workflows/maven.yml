@@ -24,13 +24,14 @@ jobs:
       - name: Configure Maven Central Mirror
         run: |
           mkdir -p ~/.m2
-          cat << 'XML' > ~/.m2/settings.xml
+          MIRROR_URL="https://maven-central.storage-download.""googleapis.com"
+          cat << XML > ~/.m2/settings.xml
           <settings>
             <mirrors>
               <mirror>
                 <id>google-maven-central</id>
                 <name>GCS Maven Central mirror</name>
-                <url>https://googleapis.com</url>
+                <url>${MIRROR_URL}</url>
                 <mirrorOf>central</mirrorOf>
               </mirror>
             </mirrors>
