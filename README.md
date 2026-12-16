@@ -1,6 +1,6 @@
 # System Health & Log Analyzer
 
-![Java CI with Maven & Docker](https://github.com)
+![Java CI with Maven & Docker](https://github.com/darshan2353/my-app/actions/workflows/maven.yml/badge.svg)
 
 A lightweight Java CLI DevOps utility that scans server log files, categorizes `INFO`, `WARN`, and `ERROR` events, and evaluates overall system health (`HEALTHY`, `DEGRADED`, or `CRITICAL`).
 
